@@ -17,8 +17,8 @@ In `fetch-like-axios`, you can easily add interceptors to handle or modify your 
 
 A **request interceptor** can be used to modify the request configuration before it's sent. For example, adding a custom authorization header to every request:
 
-// Set a request interceptor
 ```javascript
+// Set a request interceptor
 apiClient.setRequestInterceptor((config) => {
 config.headers['Authorization'] = 'Bearer your-token-here';
 console.log('Request Interceptor: Adding Authorization Header');
@@ -30,7 +30,7 @@ return config; // Don't forget to return the modified config!
 
 A **response interceptor** allows you to handle or modify the response before it reaches your application. For instance, you can standardize error handling or modify the response structure:
 
-<alp>
+```javascript
 // Set a response interceptor
 apiClient.setResponseInterceptor((response) => {
   console.log('Response Interceptor: Handling response data');
@@ -42,13 +42,13 @@ apiClient.setResponseInterceptor((response) => {
   
   return response; // Return the modified response
 });
-</alp>
+```
 
 ### Combining Request and Response Interceptors
 
 You can combine both request and response interceptors to create a powerful pipeline for handling all your HTTP requests.
 
-<alp>
+```javascript
 // Example: Using both interceptors
 apiClient.setRequestInterceptor((config) => {
   config.headers['Custom-Header'] = 'CustomValue';
@@ -62,7 +62,7 @@ apiClient.setResponseInterceptor((response) => {
   }
   return response;
 });
-</alp>
+```
 
 ## Use Cases for Interceptors
 - **Authentication**: Automatically attach JWT tokens to all requests.
@@ -75,7 +75,7 @@ apiClient.setResponseInterceptor((response) => {
 
 Here’s a real-world scenario where interceptors can simplify authentication across all API calls. By using a request interceptor, you can attach your token to every outgoing request:
 
-<alp>
+```javascript
 // Adding a token to every request
 apiClient.setRequestInterceptor((config) => {
   const token = localStorage.getItem('authToken');
@@ -84,11 +84,11 @@ apiClient.setRequestInterceptor((config) => {
   }
   return config;
 });
-</alp>
+```
 
 And in the response interceptor, you can handle expired tokens or redirect users if needed:
 
-<alp>
+```javascript
 // Handling expired tokens or unauthorized access
 apiClient.setResponseInterceptor((response) => {
   if (response.status === 401) {
@@ -97,4 +97,4 @@ apiClient.setResponseInterceptor((response) => {
   }
   return response;
 });
-</alp>
+```
