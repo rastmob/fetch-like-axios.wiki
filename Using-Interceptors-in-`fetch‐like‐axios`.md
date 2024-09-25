@@ -17,14 +17,14 @@ In `fetch-like-axios`, you can easily add interceptors to handle or modify your 
 
 A **request interceptor** can be used to modify the request configuration before it's sent. For example, adding a custom authorization header to every request:
 
-<alp>
+``
 // Set a request interceptor
 apiClient.setRequestInterceptor((config) => {
   config.headers['Authorization'] = 'Bearer your-token-here';
   console.log('Request Interceptor: Adding Authorization Header');
   return config; // Don't forget to return the modified config!
 });
-</alp>
+``
 
 ### Response Interceptors
 
